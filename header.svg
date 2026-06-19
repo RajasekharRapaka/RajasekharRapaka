@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="250" viewBox="0 0 800 250">
+  <defs>
+    <!-- Background Glow -->
+    <radialGradient id="hudGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#001a05" />
+      <stop offset="100%" stop-color="#050505" />
+    </radialGradient>
+    
+    <!-- Neon Glow Filter -->
+    <filter id="neon">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Subtle Hexagonal Honeycomb Pattern -->
+    <pattern id="hexGrid" width="20" height="34.64" patternUnits="userSpaceOnUse" patternTransform="scale(0.8)">
+      <path d="M 10 0 L 20 5.77 L 20 17.32 L 10 23.09 L 0 17.32 L 0 5.77 Z" fill="none" stroke="#00FF41" stroke-width="0.5" opacity="0.15"/>
+    </pattern>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#hudGlow)" rx="10" ry="10" />
+  <rect width="100%" height="100%" fill="url(#hexGrid)" rx="10" ry="10" />
+
+  <g filter="url(#neon)">
+    <!-- Left Target HUD (Complex Spinning Dial) -->
+    <g transform="translate(150, 125)">
+      <!-- Outer Dial -->
+      <circle r="60" fill="none" stroke="#00FF41" stroke-width="2" stroke-dasharray="20 10 5 10" opacity="0.5">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="15s" repeatCount="indefinite" />
+      </circle>
+      <!-- Inner Dial -->
+      <circle r="40" fill="none" stroke="#00FF41" stroke-width="1" stroke-dasharray="2 4" opacity="0.8">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="8s" repeatCount="indefinite" />
+      </circle>
+      <!-- Center Core Pulse -->
+      <circle r="10" fill="#00FF41" opacity="0.6">
+        <animate attributeName="r" values="8; 12; 8" dur="2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.4; 0.9; 0.4" dur="2s" repeatCount="indefinite" />
+      </circle>
+      <!-- Crosshairs -->
+      <line x1="-80" y1="0" x2="80" y2="0" stroke="#00FF41" stroke-width="0.5" opacity="0.3" />
+      <line x1="0" y1="-80" x2="0" y2="80" stroke="#00FF41" stroke-width="0.5" opacity="0.3" />
+    </g>
+
+    <!-- Right Target HUD (Small Dial) -->
+    <g transform="translate(650, 125)">
+      <circle r="40" fill="none" stroke="#00FF41" stroke-width="1.5" stroke-dasharray="10 5" opacity="0.4">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="12s" repeatCount="indefinite" />
+      </circle>
+      <circle r="20" fill="none" stroke="#00FF41" stroke-width="1" stroke-dasharray="1 3" opacity="0.7">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite" />
+      </circle>
+      <circle r="5" fill="#00FF41" opacity="0.8" />
+    </g>
+
+    <!-- Central Audio/Data Bars (Jumping up and down) -->
+    <g transform="translate(400, 170)" opacity="0.6">
+      <rect x="-100" y="-10" width="4" height="10" fill="#00FF41"><animate attributeName="height" values="10; 30; 10" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y" values="-10; -30; -10" dur="1.2s" repeatCount="indefinite"/></rect>
+      <rect x="-80" y="-20" width="4" height="20" fill="#00FF41"><animate attributeName="height" values="20; 40; 20" dur="0.8s" repeatCount="indefinite"/><animate attributeName="y" values="-20; -40; -20" dur="0.8s" repeatCount="indefinite"/></rect>
+      <rect x="-60" y="-5" width="4" height="5" fill="#00FF41"><animate attributeName="height" values="5; 25; 5" dur="1.5s" repeatCount="indefinite"/><animate attributeName="y" values="-5; -25; -5" dur="1.5s" repeatCount="indefinite"/></rect>
+      <rect x="-40" y="-15" width="4" height="15" fill="#00FF41"><animate attributeName="height" values="15; 35; 15" dur="0.9s" repeatCount="indefinite"/><animate attributeName="y" values="-15; -35; -15" dur="0.9s" repeatCount="indefinite"/></rect>
+      
+      <rect x="40" y="-15" width="4" height="15" fill="#00FF41"><animate attributeName="height" values="15; 35; 15" dur="1.1s" repeatCount="indefinite"/><animate attributeName="y" values="-15; -35; -15" dur="1.1s" repeatCount="indefinite"/></rect>
+      <rect x="60" y="-5" width="4" height="5" fill="#00FF41"><animate attributeName="height" values="5; 25; 5" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="-5; -25; -5" dur="1.3s" repeatCount="indefinite"/></rect>
+      <rect x="80" y="-20" width="4" height="20" fill="#00FF41"><animate attributeName="height" values="20; 40; 20" dur="0.7s" repeatCount="indefinite"/><animate attributeName="y" values="-20; -40; -20" dur="0.7s" repeatCount="indefinite"/></rect>
+      <rect x="100" y="-10" width="4" height="10" fill="#00FF41"><animate attributeName="height" values="10; 30; 10" dur="1.4s" repeatCount="indefinite"/><animate attributeName="y" values="-10; -30; -10" dur="1.4s" repeatCount="indefinite"/></rect>
+    </g>
+
+    <!-- Digital Typography -->
+    <text x="400" y="100" font-family="'Courier New', Courier, monospace" font-weight="bold" font-size="45" text-anchor="middle" fill="#ffffff" letter-spacing="4">
+      RAJASEKHAR RAPAKA
+    </text>
+    
+    <text x="400" y="130" font-family="'Courier New', Courier, monospace" font-weight="normal" font-size="14" text-anchor="middle" fill="#00FF41" opacity="0.9" letter-spacing="6">
+      LEAD ARCHITECT // APPOLOGY INC.
+    </text>
+  </g>
+
+  <!-- Horizontal Laser Scanning Beam -->
+  <rect width="100%" height="2" fill="#00FF41" opacity="0.7" filter="url(#neon)">
+    <animate attributeName="y" values="-10; 260; -10" dur="5s" repeatCount="indefinite" />
+  </rect>
+</svg>
